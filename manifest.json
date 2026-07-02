@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Student Form Assistant",
+  "description": "Autofill student application forms.",
+  "version": "0.1.0",
+
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+
+  "background": {
+    "service_worker": "background/background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+  "utils/fieldMappings.js",
+  "utils/inputStrategies.js",
+  "utils/fieldFinder.js",
+  "engine/autofillEngine.js",
+  "content/content.js"
+]
+    }
+  ],
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
